@@ -1,0 +1,102 @@
+
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+void registerUser() {
+    string username, password, u, p;
+    bool found = false;
+
+    cout << "Enter username: ";
+    cin >> username;
+
+    cout << "Enter password: ";
+    cin >> password;
+
+    ifstream file("users.txt");
+
+    while (file >> u >> p) {
+        if (u == username) {
+            found = true;
+            break;
+        }
+    }
+
+    file.close();
+
+    if (found) {
+        cout << "Username already exists!" << endl;
+    }
+    else {
+        ofstream out("users.txt", ios::app);
+
+        out << username << " " << password << endl;
+
+        out.close();
+
+        cout << "Registration successful!" << endl;
+    }
+}
+
+void loginUser() {
+    string username, password, u, p;
+    bool found = false;
+
+    cout << "Enter username: ";
+    cin >> username;
+
+    cout << "Enter password: ";
+    cin >> password;
+
+    ifstream file("users.txt");
+
+    while (file >> u >> p) {
+        if (u == username && p == password) {
+            found = true;
+            break;
+        }
+    }
+
+    file.close();
+
+    if (found) {
+        cout << "Login successful!" << endl;
+    }
+    else {
+        cout << "Invalid username or password!" << endl;
+    }
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n1. Registration";
+        cout << "\n2. Login";
+        cout << "\n3. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                registerUser();
+                break;
+
+            case 2:
+                loginUser();
+                break;
+
+            case 3:
+                cout << "Thank you!";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
